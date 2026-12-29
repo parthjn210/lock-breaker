@@ -1,0 +1,24 @@
+:root{--bg:#141235;--card:#221a47;--ink:#f1ecff;--mute:#b4a9db;--gold:#f2b552;--line:#4b3d80;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:var(--gold)}:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar,section,footer{max-width:960px;margin:0 auto;padding-left:20px;padding-right:20px}
+.bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding-top:10px;padding-bottom:10px}
+.logo{display:flex;align-items:center;gap:10px;color:var(--ink);font-weight:800;font-size:20px;text-decoration:none}
+nav{display:flex;flex-wrap:wrap;gap:16px}nav a{color:var(--mute);text-decoration:none;font-size:15px}
+section{padding-top:56px;padding-bottom:16px}
+h1{font-size:clamp(44px,10vw,92px);line-height:1;letter-spacing:-.04em;margin:0 0 16px}
+h2{font-size:30px;line-height:1.2;margin:0 0 12px}h3{margin:20px 0 4px}p,li{max-width:65ch}
+.hero{text-align:center}.hero p{margin:0 auto 24px}
+.code{display:flex;justify-content:center;gap:10px;margin-bottom:28px}
+.code span{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font-size:26px;color:#fff}
+.btn{display:inline-block;border:0;border-radius:14px;background:var(--gold);color:#2a1b4d;font:800 20px inherit;font-family:inherit;padding:16px 44px;text-decoration:none;cursor:pointer}
+.stage{width:100%;max-width:440px;height:720px;max-height:max(560px,85vh);margin:0 auto 12px;background:var(--card);border:2px solid var(--line);border-radius:20px;overflow:hidden;display:grid;place-items:center}
+.stage iframe{width:100%;height:100%;border:0}.center{text-align:center}.center p{margin-left:auto;margin-right:auto}
+table{border-collapse:collapse;width:100%}td,th{text-align:left;padding:8px;border-bottom:1px solid var(--line)}
+.empty{border:2px dashed var(--line);border-radius:14px;padding:32px 20px;text-align:center;color:var(--mute)}
+.empty p{margin:0 auto}
+.ad-slot{max-width:920px;margin:32px auto;min-height:100px}[hidden]{display:none!important}
+footer{padding-top:40px;padding-bottom:32px;color:var(--mute);font-size:14px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
