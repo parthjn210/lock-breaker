@@ -1,127 +1,43 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<title>Lock Breaker: Level Map</title>
-<meta name="claude:search" content="Lock Breaker is a hard code-breaking logic game with a winding 30-level map lobby. Guess a hidden sequence of symbols using clues, with limited guesses. Later levels hide clue details, so you only learn how many symbols are in the code or only how many are in the right slot. Similar to Mastermind. Stars and progress are saved on the device. Sound effects, a spoken voice, and a lock-opening animation on the map when a level unlocks.">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<meta name="description" content="Play Lock Breaker, a free 30-level code-breaking logic puzzle in your browser.">
-<link rel="icon" href="../assets/logo.svg">
-<meta name="theme-color" content="#141235">
-<meta name="mobile-web-app-capable" content="yes">
-<style>
-:root{--sky1:#141235;--sky2:#2d1d55;--ink:#f1ecff;--mute:#a79bd0;--path:#4b3d80;--done:#f2b552;--node:#3a2d6b;--lock:#2a2150;--tile:#2d2358;--ok:#5cc481;--bad:#ef6b88;--amber:#f2b552;--card:#221a47;--btn:#f2b552;--btnink:#2a1b4d;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--sky1:#f3ecff;--sky2:#cfe0f6;--ink:#241a4a;--mute:#6a5f94;--path:#b8a9e3;--done:#e08a1e;--node:#fff;--lock:#dcd3f2;--tile:#d9d0f0;--ok:#3e9b5f;--bad:#c2415d;--amber:#e08a1e;--card:#fff;--btn:#241a4a;--btnink:#f3ecff;color-scheme:light}}
-:root[data-theme="light"]{--sky1:#f3ecff;--sky2:#cfe0f6;--ink:#241a4a;--mute:#6a5f94;--path:#b8a9e3;--done:#e08a1e;--node:#fff;--lock:#dcd3f2;--tile:#d9d0f0;--ok:#3e9b5f;--bad:#c2415d;--amber:#e08a1e;--card:#fff;--btn:#241a4a;--btnink:#f3ecff;color-scheme:light}
-*{box-sizing:border-box}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
-body{margin:0;background:linear-gradient(180deg,var(--sky2),var(--sky1));background-attachment:fixed;color:var(--ink);font-family:"Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh}
-main{max-width:440px;margin:0 auto;padding:16px 16px 28px}
-[hidden]{display:none!important}
-h1{font-size:30px;font-weight:800;margin:4px 0 0;letter-spacing:-.02em}
-.top{display:flex;justify-content:space-between;align-items:end;margin-bottom:6px}
-.top p{margin:0;color:var(--mute);font-size:14px}
-.pill{background:var(--card);padding:6px 12px;border-radius:99px;font-weight:700;font-size:15px}
-.map{position:relative;margin-top:6px}
-.map svg{position:absolute;inset:0;width:100%;height:100%}
-.node{position:absolute;width:58px;height:58px;border-radius:50%;border:0;background:var(--node);color:var(--ink);font:800 20px inherit;font-family:inherit;cursor:pointer;display:grid;place-items:center;box-shadow:0 4px 0 rgba(0,0,0,.25)}
-.node.done{background:var(--done);color:#2a1b4d}
-.node.lock{background:var(--lock);color:var(--mute);cursor:not-allowed;box-shadow:none}
-.node.cur{box-shadow:0 0 0 4px var(--amber),0 0 22px var(--amber);animation:pulse 1.8s ease-in-out infinite}
-.node.boss{width:68px;height:68px;border-radius:20px}
-.node .st{position:absolute;bottom:-20px;font-size:13px;letter-spacing:1px;color:var(--amber);white-space:nowrap}
-.pin{position:absolute;font-size:24px;transform:translate(-50%,-48px);pointer-events:none}
-.node:focus-visible,button.main:focus-visible,.sym:focus-visible,.back:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
-@keyframes pulse{50%{transform:scale(1.07)}}
-.lk{display:block}
-.node .st{display:flex;gap:1px}
-.st b{font-weight:400;color:var(--mute)}
-.st b.f{color:var(--amber)}
-.node.fresh .st b.f{animation:starIn .5s both;animation-delay:calc(var(--i)*.28s)}
-.node.opening{animation:shake .5s}
-.node.opening .sh{transform-origin:17px 11px;animation:shackle .9s .4s forwards}
-.node.cur.pop{animation:pop .7s}
-.snd{background:var(--card);color:var(--ink);border:0;border-radius:99px;padding:6px 10px;font-size:16px;cursor:pointer}
-@keyframes shake{25%{transform:translateX(-3px) rotate(-4deg)}75%{transform:translateX(3px) rotate(4deg)}}
-@keyframes shackle{40%{transform:translateY(-4px)}100%{transform:translateY(-4px) rotate(-38deg)}}
-@keyframes pop{0%{transform:scale(.6)}55%{transform:scale(1.25);box-shadow:0 0 0 14px rgba(242,181,82,.35)}100%{transform:scale(1)}}
-@keyframes starIn{0%{transform:scale(0) rotate(-90deg)}70%{transform:scale(1.6)}100%{transform:scale(1)}}
-@media (prefers-reduced-motion:reduce){.node.cur,.node.cur.pop,.node.opening,.node.opening .sh,.node.fresh .st b.f{animation:none}}
-.bar2{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
-.back{background:var(--card);color:var(--ink);border:0;border-radius:99px;padding:8px 14px;font:700 15px inherit;font-family:inherit;cursor:pointer}
-.task{background:var(--card);border-radius:14px;padding:12px 14px;margin-bottom:10px}
-.task b{font-size:16px;display:block}
-.task p{margin:3px 0 0;color:var(--mute);font-size:13px;line-height:1.4}
-.hist{display:flex;flex-direction:column;gap:6px;max-height:250px;overflow-y:auto;margin-bottom:10px}
-.row{display:flex;align-items:center;gap:6px;background:var(--card);border-radius:12px;padding:6px 8px}
-.row .n{width:22px;color:var(--mute);font-size:12px;font-weight:700}
-.row .fb{margin-left:auto;font-size:14px;font-weight:800;text-align:right;white-space:nowrap}
-.fb i{font-style:normal;color:var(--ok)}.fb u{text-decoration:none;color:var(--amber)}
-.sym{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:17px;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.55);font-weight:800;border:0;flex:none;padding:0;font-family:inherit}
-.slots,.pal{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:12px}
-.slots .sym,.pal .sym{width:46px;height:46px;font-size:21px;cursor:pointer}
-.slots .sym.empty{background:transparent;border:2px dashed var(--mute);color:transparent;text-shadow:none}
-.ctl{display:flex;gap:10px}
-button.main{flex:1;padding:15px;border:0;border-radius:14px;background:var(--btn);color:var(--btnink);font:800 17px inherit;font-family:inherit;cursor:pointer}
-button.main:disabled{opacity:.45;cursor:not-allowed}
-.ctl .back{padding:0 18px;border-radius:14px}
-.warn{background:var(--bad);color:#fff;padding:10px 12px;border-radius:12px;font-size:14px;margin:8px 0;line-height:1.4}
-.foot{display:flex;justify-content:center;margin:6px 0}
-.panel{position:fixed;inset:0;background:rgba(10,8,30,.72);display:grid;place-items:center;padding:16px;z-index:20}
-.panel>div{background:var(--card);border-radius:16px;padding:16px;max-width:380px;width:100%}
-.panel h2{margin:0 0 4px;font-size:20px}
-.panel p{margin:4px 0;color:var(--mute);font-size:13px;line-height:1.4}
-.panel input,.panel textarea{width:100%;padding:10px;border-radius:10px;border:2px solid var(--path);background:var(--tile);color:var(--ink);font:inherit;margin:6px 0}
-.panel .ctl{margin-top:8px}
-.msg{text-align:center;color:var(--mute);font-size:14px;margin-top:10px;min-height:20px}
-
-/* phone-first layout */
-html,body{height:100%;-webkit-tap-highlight-color:transparent;overscroll-behavior-y:none}
-body{min-height:100dvh;touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
-textarea,input{-webkit-user-select:text;user-select:text}
-main{width:100%;min-height:100dvh;display:flex;flex-direction:column;padding:12px 14px calc(14px + env(safe-area-inset-bottom,0px))}
-#lobby{flex:1}
-#game{flex:1;display:flex;flex-direction:column}
-.hist{flex:1 1 auto;min-height:90px;max-height:none}
-.slots .sym,.pal .sym{width:54px;height:54px;font-size:24px}
-.pal{gap:10px}
-button.main,.ctl .back{min-height:54px}
-.snd,.back{min-height:40px}
-#rot{display:none}
-@media (max-width:380px){.row .sym{width:30px;height:30px;font-size:15px}.slots .sym,.pal .sym{width:48px;height:48px;font-size:21px}}
-@media (orientation:landscape) and (max-height:520px){#rot{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:var(--sky1);color:var(--ink);text-align:center;font-weight:800;font-size:20px;padding:24px}}
-</style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lock Breaker - Free Puzzle Game</title>
+<link rel="stylesheet" href="css/site.css">
+<link rel="icon" href="assets/logo.svg">
 </head>
 <body>
-<main>
-<section id="lobby">
-  <div class="top"><div><h1>Lock Breaker</h1><p id="lsub"></p></div><div style="display:flex;gap:8px;align-items:center"><button class="snd" id="snd1" aria-label="Toggle sound and voice">🔊</button><div class="pill" id="tot">★ 0</div></div></div>
-  <p class="warn" id="warn" hidden>Progress can't be saved in this view. Open the game in a normal browser tab, not a preview, to keep your levels.</p>
-  <div class="foot"><button class="back" id="saveBtn">Save or restore progress</button></div>
-  <div class="msg" id="sync"></div>
-  <div class="map" id="map"></div>
-  <div class="panel" id="panel" hidden><div role="dialog" aria-label="Save or restore progress">
-    <h2>Save or restore progress</h2>
-    <p>Your save code. Copy it somewhere safe. Paste it here on any device to continue.</p>
-    <textarea id="code" rows="2" readonly></textarea>
-    <p>Lost your levels? Paste a save code, or type how many levels you cleared (for example 8).</p>
-    <input id="rin" placeholder="Save code or number of levels cleared" autocomplete="off">
-    <div class="msg" id="pmsg"></div>
-    <div class="ctl"><button class="back" id="pcopy">Copy code</button><button class="main" id="prest">Restore</button><button class="back" id="pclose">Close</button></div>
-  </div></div>
+
+<header>
+<div class="bar">
+<a class="logo" href="#">🔐 Lock Breaker</a>
+<nav>
+<a href="#how">How to Play</a>
+<a href="#about">About</a>
+</nav>
+</div>
+</header>
+
+<section class="hero">
+<h1>Lock Breaker</h1>
+<p>Crack the secret code. Unlock all 30 levels!</p>
+<a class="btn" href="game/index.html">Play Now</a>
 </section>
-<section id="game" hidden>
-  <div class="bar2"><button class="back" id="back">‹ Map</button><b id="glvl">Level 1</b><b id="left">0 left</b><button class="snd" id="snd2" aria-label="Toggle sound and voice">🔊</button></div>
-  <div class="task"><b id="tt"></b><p id="tp"></p></div>
-  <div class="hist" id="hist" aria-live="polite"></div>
-  <div class="slots" id="slots"></div>
-  <div class="pal" id="pal"></div>
-  <div class="ctl"><button class="back" id="clr">Clear</button><button class="main" id="go" disabled>Lock in guess</button></div>
-  <div class="msg" id="msg"></div>
+
+<section id="how">
+<h2>How to Play</h2>
+<p>Guess the hidden symbol code using clues. Solve each lock before your guesses run out.</p>
 </section>
-<div id="rot" aria-hidden="true">Please rotate your phone to portrait<br>to play Lock Breaker</div>
-<noscript><p style="padding:20px;font:16px sans-serif">Please enable JavaScript to play.</p></noscript>
-<script src="game.js" charset="utf-8" onerror="document.body.insertAdjacentHTML('afterbegin','<p style=&quot;margin:16px;padding:14px;border-radius:12px;background:#c2415d;color:#fff;font:16px sans-serif&quot;>game.js was not found. Keep index.html and game.js in the same folder, and make sure the second file is named exactly game.js.</p>')"></script>
-<script src="gm-sdk.js"></script>
+
+<section id="about">
+<h2>About Lock Breaker</h2>
+<p>A free code-breaking puzzle game. Test your logic and unlock all 30 levels!</p>
+</section>
+
+<footer>
+<p>© 2026 Lock Breaker</p>
+</footer>
+
 </body>
 </html>
