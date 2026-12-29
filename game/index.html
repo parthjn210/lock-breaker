@@ -1,53 +1,36 @@
-```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lock Breaker - Free Puzzle Game</title>
-<link rel="stylesheet" href="css/site.css">
-<link rel="icon" href="assets/logo.svg">
+<title>Lock Breaker - Play</title>
+<style>
+body {
+  background: #101827;
+  color: white;
+  font-family: Arial, sans-serif;
+  text-align: center;
+  padding: 25px;
+}
+button {
+  background: #263b59;
+  color: white;
+  border: 1px solid #6685aa;
+  padding: 14px;
+  margin: 7px;
+  border-radius: 10px;
+  font-size: 22px;
+  cursor: pointer;
+}
+#game {
+  margin: 30px auto;
+  max-width: 600px;
+}
+</style>
 </head>
 <body>
-<header>
-  <div class="bar">
-    <a class="logo" href="#">🔐 Lock Breaker</a>
-    <nav>
-      <a href="#how">How to Play</a>
-      <a href="#about">About</a>
-    </nav>
-  </div>
-</header>
-
-<section class="hero">
-  <h1>Lock Breaker</h1>
-  <p>Crack the secret code. Unlock all 30 levels!</p>
-  <div class="code">
-    <span style="background:#e85d75">●</span>
-    <span style="background:#448aff">●</span>
-    <span style="background:#36b878">●</span>
-  </div>
-  <a class="btn" href="game/index.html">Play Now</a>
-</section>
-
-<section id="how">
-  <h2>How to Play</h2>
-  <p>Guess the hidden symbol code using clues. Solve each lock before your guesses run out.</p>
-  <ul>
-    <li>Choose symbols for your code.</li>
-    <li>Read the clues carefully.</li>
-    <li>Unlock all 30 levels!</li>
-  </ul>
-</section>
-
-<section id="about">
-  <h2>About Lock Breaker</h2>
-  <p>Lock Breaker is a free code-breaking puzzle game. Test your logic and solve increasingly challenging locks.</p>
-</section>
-
-<footer>
-  <p>© 2026 Lock Breaker</p>
-</footer>
+<h1>🔐 Lock Breaker</h1>
+<div id="game"></div>
+<script src="game.js"></script>
 </body>
 </html>
-```
