@@ -1,0 +1,4 @@
+Lock Breaker 1.0.0.0
+Game design, code, icon, cover art and symbols: created for this project.
+No third-party code, libraries, fonts, images or audio files are used.
+Sound effects are generated in the browser with the Web Audio API.

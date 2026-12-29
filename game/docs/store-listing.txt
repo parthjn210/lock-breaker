@@ -1,0 +1,41 @@
+TITLE: Lock Breaker
+VERSION: 1.0.0.0
+ENGINE: Custom HTML5 (vanilla JavaScript)
+EMBED SIZE: 480 x 800 (portrait)
+PRICE: $1 (downloadable)   |   or free to play in the browser
+TAGS: puzzle, logic, brain, code breaker, mastermind, strategy, casual, single player, mobile, html5
+AGE RATING: Everyone. No violence, blood or mature content.
+
+TAGLINE: Crack the code. Open the lock. Climb the map.
+
+SHORT DESCRIPTION
+A code-breaking puzzle with 30 levels. Guess the hidden symbol code, read the
+clue, and crack the lock before your guesses run out.
+
+LONG DESCRIPTION
+Lock Breaker is a code-breaking puzzle game with a winding 30-level map. Each
+level hides a secret code made of colorful symbols. Build a guess, read the
+clue, and crack the lock before your guesses run out. Earn up to 3 stars per
+level by using fewer guesses, then tap the next level on the map to open its lock.
+
+Clues get stingier as you climb. Levels 1-9 show which symbols are in the right
+slot and which are right but misplaced. Levels 10-19 only tell you how many of
+your symbols are in the code. Levels 20-30 only tell you how many are in
+exactly the right slot. Codes grow from 3 to 6 symbols, with up to 9 different
+symbols and repeats allowed from level 6.
+
+FEATURES
+- Winding 30-level map with a lock-opening animation
+- 3-star rating on every level
+- Sound effects and a spoken voice (can be switched off)
+- Automatic saving, plus a save code to move progress between devices
+- Made for phones in portrait; plays on desktop with keyboard controls
+- No download needed to play, no internet needed
+
+DOWNLOAD AND INSTALL
+Unzip the file, keep index.html and runner.js in the same folder, and
+double-click index.html. Works in Chrome, Edge, Firefox and Safari.
+
+WHY IT FITS A PORTAL
+Quick sessions, learned in under a minute, with real depth: the clues change as
+levels climb, and star ratings give players a reason to replay.
